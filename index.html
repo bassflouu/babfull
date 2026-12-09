@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주현이의 주식학당</title>
+<meta name="claude:search" content="워렌 버핏의 가치투자 마인드셋을 모토로 한 주식 공부 웹사이트입니다. 스크롤하면 30년 복리 곡선이 그려지는 첫 화면, 다섯 가지 투자 원칙, 상승장과 하락장 대응법, 복리 계산기, 5주 수업 과정을 소개하고, 수업료는 밥을 자주 사주는 것이라는 결론과 수강 주문서로 끝납니다. 검은 바탕에 큰 명조 제목과 형광 연두 버튼을 쓴 증권 앱 스타일 랜딩 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 자신 있는 선배. 큰 글씨 한 줄로 말하고, 설명은 짧게.
+   IDEA: 증권 앱의 소개 페이지. 스크롤하면 시간이 흐르고 자산이 불어나는 한 장의 무대.
+   PICTURE: 첫 화면 전체를 쓰는 30년 복리 곡선. 스크롤 = 시간, 곡선이 그려지며 연차와 금액이 올라간다.
+   COLOUR/TYPE: 검정 #000 바탕, 흰 글씨, 버튼은 형광 연두 #ccff00 하나. 시세만 빨강(상승)·파랑(하락). 밝은 띠 #f1f0eb로 호흡. Noto Serif KR 300 큰 제목 + IBM Plex Sans KR 본문.
+   LAYOUT: 고정되는 첫 화면 → 시세 띠 → 밝은 원칙 띠 → 검은 띠들 → 밝은 수업 목록 → 검은 결론과 주문서. */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f2;--mute:#a3a39c;--line:#2a2a28;--card:#111110;--lime:#ccff00;--limeInk:#141a00;--up:#ff5a4e;--dn:#5b8fff;--paper:#f1f0eb;--paperInk:#151513;--paperMute:#5f5e58;--paperLine:#d6d4cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:300;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,56px)}h3{font-size:22px;font-weight:400}
+p{margin:0 0 1em}img{display:block;max-width:100%}a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+.light{background:var(--paper);color:var(--paperInk)}.light .lede{color:var(--paperMute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--lime);color:var(--limeInk);font-weight:700;text-decoration:none;border:0;font:700 16px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.promo{background:var(--lime);color:var(--limeInk);text-align:center;font-size:14px;font-weight:500;padding:9px 16px}
+.promo a{font-weight:700}
+.nav{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;margin-right:auto}
+.brand svg{width:26px;height:26px}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mute);padding:8px 0}.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.nav nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.nav nav a{white-space:nowrap}}
+</style>
+<div class="promo">이번 기수 수업료 0원. 대신 밥은 네가 사. <a href="#deal">조건 보기</a></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 C12 25 20 20 29 5" fill="none" stroke="#ccff00" stroke-width="3.2" stroke-linecap="round"/><circle cx="29" cy="5" r="2.6" fill="#ccff00"/></svg>주현이의 주식학당</a>
+  <nav aria-label="주요 메뉴"><a href="#mind">원칙</a><a href="#cycle">시장 사이클</a><a href="#calc">복리 계산기</a><a href="#course">수업 과정</a><a href="https://blog.naver.com/bassflouu" target="_blank" rel="noopener">블로그 수강 문의</a></nav>
+  <a class="btn" href="#deal">수강 신청</a>
+</div></header>
+
+<style>
+.hero{height:260vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0 max(5vw,16px)}
+.stage{position:absolute;inset:0}
+.stage svg{width:100%;height:100%;display:block}
+.hero .copy{position:relative;z-index:2;max-width:980px}
+.hero h1{font-size:clamp(40px,7.6vw,96px);line-height:1.08}
+.hero .lede{margin:22px auto 30px;color:#d9d9d2;font-size:clamp(16px,1.6vw,19px)}
+.quote{position:absolute;z-index:3;left:max(5vw,16px);top:calc(var(--nh,66px) + clamp(14px,3vh,36px));text-align:left;font-variant-numeric:tabular-nums}
+.quote .nm{font-size:14px;color:var(--mute)}
+.quote .px{font:300 clamp(30px,4vw,46px)/1.1 "Noto Serif KR",serif}
+.quote .ch{color:var(--up);font-weight:700;font-size:15px}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:3;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.stick{position:relative;min-height:100svh}.hint{display:none}}
+.hero .copy{text-shadow:0 0 28px #000,0 0 10px #000}
+@media(max-width:600px){.quote .px{font-size:26px}.quote .ch{font-size:13px}}
+</style>
+<section class="hero" id="top">
+  <div class="stick">
+    <div class="stage" aria-hidden="true"><svg id="stage"></svg></div>
+    <div class="quote" aria-live="off"><div class="nm">월 50만 원씩, 연 8% 가정</div><div class="px" id="qv">0원</div><div class="ch" id="qy">▲ 0년차</div></div>
+    <div class="copy">
+      <h1>시장은 매일 가격을 부르고, 우리는 기업의 가치를 셉니다</h1>
+      <p class="lede">워렌 버핏이 평생 지켜온 단순한 원칙으로 주식을 배우는 곳. 빨리 버는 법이 아니라, 오래 잃지 않는 법을 가르칩니다.</p>
+      <a class="btn" href="#deal">밥 한 끼로 수강 신청</a>
+    </div>
+    <div class="hint" id="hint">스크롤하면 30년이 흐릅니다</div>
+  </div>
+</section>
+
+<style>
+.tick{border-block:1px solid var(--line);display:flex;align-items:center;background:#000}
+.tick .vp{overflow:hidden;flex:1}
+.tick .row{display:flex;gap:44px;padding:14px 0;width:max-content;animation:roll 42s linear infinite;font-size:15px;white-space:nowrap}
+.tick.paused .row{animation-play-state:paused}
+.tick .up{color:var(--up)}.tick .dn{color:var(--dn)}
+.tick button{flex:none;width:44px;height:44px;margin:0 10px;border-radius:50%;border:1px solid var(--line);background:#111;color:var(--ink);cursor:pointer;font-size:14px}
+.tnote{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" id="tick"><div class="vp"><div class="row" id="tickrow"></div></div><button type="button" id="tp" aria-label="시세 흐름 멈추기" aria-pressed="false">❚❚</button></div>
+<div class="tnote">위 시세는 화면 연출용 예시입니다</div>
+
+<style>
+.mind .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.rule{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--paperLine)}
+.rule:nth-child(even) .pic{order:-1}
+.rule .k{font-size:15px;font-weight:700;color:var(--paperMute);margin-bottom:10px}
+.rule h3{font-size:clamp(28px,3.6vw,44px);font-weight:300;line-height:1.2;margin-bottom:18px}
+.rule q{display:block;font-family:"Noto Serif KR",serif;font-size:19px;line-height:1.6;quotes:"“" "”";border-left:3px solid var(--paperInk);padding-left:16px;margin-bottom:6px}
+.rule cite{display:block;font-style:normal;font-size:14px;color:var(--paperMute);padding-left:19px;margin-bottom:16px}
+.rule p{color:var(--paperMute);margin:0}
+.rule .pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
+@media(max-width:800px){.mind .head,.rule{grid-template-columns:1fr}.rule:nth-child(even) .pic{order:0}.rule .pic img{max-width:440px}}
+</style>
+<section class="band light mind" id="mind"><div class="wrap">
+  <div class="head"><h2>버핏의 마인드셋을 다섯 줄로</h2><p class="lede">차트보다 먼저 배우는 건 태도입니다. 아래 다섯 줄을 납득하지 못하면 수업은 시작하지 않습니다.</p></div>
+  <div id="rules"></div>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.panel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.panel .in{padding:clamp(20px,2.6vw,30px)}
+.panel .tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.panel h3{margin-bottom:14px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#d4d4cd}
+.panel li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
+.panel li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:10px}
+.panel .sig{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.pdn{--c:var(--dn)}.pdn .tag{background:color-mix(in srgb,var(--dn) 22%,transparent);color:#b9ceff}
+.pup{--c:var(--up)}.pup .tag{background:color-mix(in srgb,var(--up) 22%,transparent);color:#ffc2bd}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+</style>
+<section class="band" id="heart"><div class="wrap">
+  <h2>같은 시장, 다른 마음가짐</h2>
+  <p class="lede" style="margin-top:18px">주가가 떨어진 날 두 사람이 있습니다. 차이는 정보가 아니라 원칙의 유무에서 납니다.</p>
+  <div class="duo">
+    <article class="panel pdn"><img src="img/stress.png" alt="파란 하락 차트 앞에서 머리를 감싼 직장인"><div class="in"><span class="tag">가격만 보는 사람</span><h3>파란불이 켜지면 손이 먼저 움직입니다</h3><ul><li>뉴스 한 줄에 매도 버튼을 누른다</li><li>남들이 산다니까 꼭지에서 따라 산다</li><li>회사 이름은 알지만 무엇으로 돈을 버는지 모른다</li></ul></div></article>
+    <article class="panel pup"><img src="img/joy.png" alt="상승 차트 앞에서 주먹을 쥐고 웃는 투자자"><div class="in"><span class="tag">가치를 보는 사람</span><h3>떨어진 날은 좋은 기업을 싸게 사는 날입니다</h3><ul><li>살 이유를 한 문장으로 적어두고 산다</li><li>사업이 그대로면 주가가 흔들려도 기다린다</li><li>모르는 기업은 아무리 올라도 쳐다보지 않는다</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="cycle" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>시장이 잔치일 때와 세일일 때, 할 일이 다릅니다</h2>
+  <p class="lede" style="margin-top:18px">버핏은 주가가 내려가면 오히려 반가워했습니다. 좋아하는 물건이 세일하면 기쁜 것처럼요. 시장이 언제 바뀔지는 아무도 맞히지 못하니, 잔치일 때와 세일일 때 할 일을 미리 정해둡니다.</p>
+  <div class="duo">
+    <article class="panel pup"><img src="img/bull.png" alt="힘차게 오르는 상승 차트"><div class="in"><span class="tag">상승장, 모두가 잔치를 즐길 때</span><h3>분위기가 뜨거울수록 계산기를 다시 두드립니다</h3><ul><li>오른 종목을 다시 계산해 적정 가치보다 비싸졌는지 확인한다</li><li>현금 비중을 정해둔 만큼 남겨둔다</li><li>"이번엔 다르다"는 말이 들리면 잔치가 끝나가는 신호로 본다</li><li>빚을 내서 사지 않는다</li></ul><p class="sig">이럴 때 조심: 주식 얘기를 안 하던 친구가 종목을 추천하기 시작할 때</p></div></article>
+    <article class="panel pdn"><img src="img/bear.png" alt="가파르게 내려가는 하락 차트"><div class="in"><span class="tag">하락장, 좋은 기업이 세일할 때</span><h3>모두가 떠날 때 미리 적어둔 장바구니를 꺼냅니다</h3><ul><li>평소 사고 싶던 기업 장바구니에서 가격이 내려온 곳을 찾는다</li><li>물건에 흠이 생겨 싼 건지, 그냥 세일 중인 건지 구분한다</li><li>한 번에 다 사지 않고 여러 번 나눠 산다</li><li>계좌 앱은 하루 한 번만 연다</li></ul><p class="sig">이럴 때 기회: 뉴스 제목에 '폭락', '공포'가 매일 등장할 때</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.calc{border-top:1px solid var(--line)}
+.calc .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);margin-top:44px;align-items:start}
+.form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px)}
+.form label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.form .in{display:flex;align-items:center;border:1px solid #3a3a37;border-radius:12px;background:#000}
+.form .in:focus-within{border-color:var(--lime)}
+.form input{flex:1;border:0;background:none;font:inherit;font-size:18px;padding:11px 12px;color:var(--ink);min-height:48px;outline:none;text-align:right;font-variant-numeric:tabular-nums}
+.form .in span{padding-right:14px;color:var(--mute);white-space:nowrap}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:inherit;font-size:14px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid #3a3a37;background:none;color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--lime)}
+.res .big{font:300 clamp(40px,6.4vw,76px)/1.05 "Noto Serif KR",serif;color:var(--lime);white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .sub{color:var(--mute);margin:10px 0 26px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr) 118px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:#1c1c1a;position:relative;overflow:hidden;border-radius:4px}
+.bar .i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--lime) 40%,#000)}
+.bar .p{position:absolute;inset:0 auto 0 0;background:var(--lime)}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.calc .photo{margin-top:24px;display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.calc .photo img{width:150px;aspect-ratio:3/2;object-fit:cover;flex:none;border-radius:12px}
+@media(max-width:820px){.calc .grid{grid-template-columns:1fr}}
+@media(max-width:420px){.bar{grid-template-columns:40px minmax(0,1fr) 92px;font-size:13px}}
+</style>
+<section class="band calc" id="calc"><div class="wrap">
+  <h2>복리는 시간이 굴리는 눈덩이입니다</h2>
+  <p class="lede" style="margin-top:18px">버핏 자산의 대부분은 쉰 살 이후에 불어났습니다. 수익률보다 오래 버티는 시간이 더 큰 일을 한다는 걸 직접 숫자로 확인해 보세요.</p>
+  <div class="grid">
+    <form class="form" id="cf" onsubmit="return false">
+      <label for="c0">처음 넣는 돈<span class="in"><input id="c0" inputmode="numeric" value="1000"><span>만 원</span></span></label>
+      <label for="cm">매달 넣는 돈<span class="in"><input id="cm" inputmode="numeric" value="50"><span>만 원</span></span></label>
+      <label for="cr">기대 연수익률<span class="in"><input id="cr" inputmode="decimal" value="8"><span>%</span></span></label>
+      <label for="cy">투자 기간<span class="in"><input id="cy" inputmode="numeric" value="30"><span>년</span></span></label>
+      <div class="presets" aria-label="예시 값"><button type="button" data-p="0,30,6,20">사회초년생</button><button type="button" data-p="1000,50,8,30">꾸준한 직장인</button><button type="button" data-p="3000,100,10,25">공격적 적립</button></div>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="big" id="rb">0원</div>
+      <p class="sub" id="rs"></p>
+      <div class="bars" id="bars"></div>
+      <div class="key"><span><i style="background:var(--lime)"></i>내가 넣은 원금</span><span><i style="background:color-mix(in srgb,var(--lime) 40%,#000)"></i>복리로 붙은 수익</span></div>
+      <div class="photo"><img src="img/sprout.png" alt="쌓인 동전 위에서 자라는 새싹"><span>세금과 수수료를 빼지 않은 단순 계산입니다. 실제 수익률은 매년 오르내립니다.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.market{border-top:1px solid var(--line)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px;margin-top:36px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(230px,28vw,320px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.ctl{display:flex;gap:10px;margin-top:8px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid #3a3a37;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:var(--lime)}
+</style>
+<section class="band market" id="market"><div class="wrap">
+  <h2>시장은 투표기처럼 시끄럽지만, 결국 저울처럼 무게를 잽니다</h2>
+  <p class="lede" style="margin-top:18px">벤저민 그레이엄의 이 비유를 버핏은 평생 인용했습니다. 매일의 숫자는 소음이고, 기업의 이익이 결국 주가를 끌고 갑니다. 그 저울을 읽는 법을 배웁니다.</p>
+  <div class="strip" id="strip" tabindex="0" aria-label="시장 사진 모음"></div>
+  <div class="ctl"><button type="button" id="sp" aria-label="이전 사진">‹</button><button type="button" id="sn" aria-label="다음 사진">›</button></div>
+</div></section>
+
+<style>
+.course ol{list-style:none;margin:44px 0 0;padding:0}
+.wk{display:grid;grid-template-columns:90px minmax(0,1fr) 220px;gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(22px,3vw,34px) 0;border-top:1px solid var(--paperLine)}
+.wk:last-child{border-bottom:1px solid var(--paperLine)}
+.wk .n{font-size:15px;font-weight:700;color:var(--paperMute)}
+.wk h3{font-size:clamp(28px,4vw,48px);font-weight:300;line-height:1.15;margin-bottom:8px}
+.wk p{color:var(--paperMute);margin:0 0 8px}
+.wk ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+.wk li{font-size:14px;border:1px solid var(--paperLine);border-radius:999px;padding:3px 12px}
+.wk img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+@media(max-width:760px){.wk{grid-template-columns:1fr}.wk img{max-width:340px}}
+</style>
+<section class="band light course" id="course"><div class="wrap">
+  <h2>5주 동안 배우는 것</h2>
+  <p class="lede" style="margin-top:18px">주문 버튼 누르는 법부터 기업 하나를 끝까지 읽어내는 법까지. 매주 한 번 만나서, 밥 먹으면서 합니다.</p>
+  <ol id="weeks"></ol>
+</div></section>
+
+<style>
+.deal{overflow:clip}
+.deal .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.deal h2{font-size:clamp(38px,6vw,76px);line-height:1.1;margin-bottom:24px}
+.deal .say{font:400 clamp(20px,2.4vw,27px)/1.6 "Noto Serif KR",serif;margin:0 0 22px}
+.deal .say strong{color:var(--lime);font-weight:600}
+.deal .body{color:#cfcfc8}
+.who{display:flex;gap:14px;align-items:center;font-size:15px;color:var(--mute);margin-top:12px}
+.who img{width:130px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none}
+.order{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:14px;position:relative}
+.order .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.order .top b{font-size:18px}.order .top span{font-size:13px;color:var(--mute)}
+.order img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px}
+.row2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.row2 output{font-weight:700;text-align:right;color:var(--lime)}
+.order select{font:inherit;font-size:16px;min-height:48px;padding:0 12px;border:1px solid #3a3a37;border-radius:12px;background:#000;color:var(--ink);width:100%}
+.order .btn{width:100%;min-height:54px;font-size:18px}
+.stamp{position:absolute;right:20px;top:70px;width:132px;height:132px;border:4px solid var(--up);border-radius:50%;color:var(--up);display:grid;place-items:center;text-align:center;font:600 24px/1.2 "Noto Serif KR",serif;transform:rotate(-14deg) scale(1.6);opacity:0;pointer-events:none;background:rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.stamp.on{opacity:1;transform:rotate(-14deg) scale(1)}
+.stamp small{display:block;font:700 12px "IBM Plex Sans KR",sans-serif}
+.done{font-size:15px;min-height:1.6em;color:var(--lime);margin:0}
+.go{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px;animation:pop .4s .35s both}
+.go[hidden]{display:none}.go svg,.go b{width:26px;height:26px;flex:none}
+.go small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.ig{background:linear-gradient(90deg,#f58529,#dd2a7b 50%,#8134af);color:#fff}
+.blog{border:1.5px solid #03c75a;color:var(--ink);animation-delay:.5s}
+.blog b{border-radius:6px;background:#03c75a;color:#fff;display:grid;place-items:center;font-size:15px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:860px){.deal .grid{grid-template-columns:1fr}}
+</style>
+<section class="band deal" id="deal" style="border-top:1px solid var(--line)"><div class="wrap grid">
+  <div>
+    <h2>그래서 결론은, 앞으로 나에게서 주식을 배워라</h2>
+    <p class="say">수업료는 받지 않습니다. 대가는 단 하나, <strong>자주 밥을 사주는 것</strong>이면 됩니다.</p>
+    <p class="body">버핏과의 점심 한 끼는 자선 경매에서 수십억 원에 낙찰되곤 했습니다. 여기서는 국밥 한 그릇이면 원칙부터 차트, 재무제표까지 전부 알려드립니다. 이 정도면 시장에서 보기 드문 저평가 종목입니다.</p>
+    <div class="who"><img src="img/teacher.png" alt="노트북 앞에서 상승 그래프를 설명하는 선생님 캐릭터"><span>평생 무료 업데이트. 단, 밥이 끊기면 수업도 일시 정지됩니다.</span></div>
+  </div>
+  <form class="order" id="of" aria-label="수강 주문서">
+    <div class="top"><b>수강 매수 주문</b><span>종목: 평생 주식 과외</span></div>
+    <img src="img/order.png" alt="손가락이 매수 버튼을 누르려는 모습">
+    <div class="row2"><label for="menu">결제 수단</label><select id="menu"><optgroup label="한식 (안정형 우량주)"><option>뜨끈한 순대국밥</option><option>돼지국밥</option><option>김치찌개 백반</option><option>된장찌개 정식</option><option>부대찌개</option><option>감자탕</option><option>뼈해장국</option><option>제육볶음 정식</option><option>비빔밥</option><option>갈비탕</option><option>설렁탕</option><option>닭한마리</option><option>보쌈 정식</option><option>쌈밥 정식</option></optgroup><optgroup label="고기 (성장주)"><option>삼겹살에 냉면</option><option>목살과 항정살</option><option>소갈비</option><option>한우 등심 (배당 특별)</option><option>곱창 모둠</option><option>막창</option><option>닭갈비</option><option>양꼬치와 칭따오</option><option>족발 대자</option><option>LA갈비</option></optgroup><optgroup label="분식 (소액 분산투자)"><option>떡볶이 튀김 순대 세트</option><option>김밥 두 줄과 라면</option><option>라볶이</option><option>쫄면</option><option>잔치국수</option><option>칼국수</option><option>수제비</option></optgroup><optgroup label="중식 (해외 분산)"><option>짜장면과 탕수육</option><option>짬뽕</option><option>마라탕</option><option>마라샹궈</option><option>양장피</option><option>유린기</option><option>딤섬 한 판</option></optgroup><optgroup label="일식 (가치주)"><option>회전초밥</option><option>돈카츠</option><option>규동</option><option>라멘</option><option>우동과 튀김</option><option>연어덮밥</option><option>장어덮밥</option><option>이자카야 한 판</option></optgroup><optgroup label="양식 (해외 직구)"><option>수제버거</option><option>화덕 피자</option><option>크림 파스타</option><option>스테이크</option><option>브런치 세트</option><option>멕시칸 타코</option></optgroup><optgroup label="아시안 (신흥시장)"><option>쌀국수</option><option>분짜</option><option>팟타이</option><option>똠얌꿍</option><option>인도 커리와 난</option><option>반미</option></optgroup><optgroup label="야식 (시간외 거래)"><option>치킨과 콜라</option><option>양념반 후라이드반</option><option>피자와 치킨 세트</option><option>야식 족발</option><option>닭발과 주먹밥</option><option>편의점 라면 파티</option></optgroup><optgroup label="카페 (수수료)"><option>아메리카노 한 잔</option><option>케이크와 라떼</option><option>빙수</option><option>붕어빵 한 봉지</option><option>호떡</option><option>탕후루</option></optgroup><optgroup label="특별 우대 (상한가)"><option>오마카세</option><option>한우 오마카세</option><option>호텔 뷔페</option><option>랍스터</option><option>코스 요리</option></optgroup></select></div>
+    <div class="row2"><label for="freq">결제 주기</label><select id="freq"><option>매주 한 번</option><option>2주에 한 번</option><option>한 달에 두 번</option></select></div>
+    <div class="row2"><span>현금 가격</span><output>0원</output></div>
+    <button class="btn" type="submit">매수 주문하기</button>
+    <p class="done" id="done" aria-live="polite"></p>
+    <a class="go ig" id="ig" href="https://www.instagram.com/bassflouu__9/" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>인스타그램 DM으로 신청 마무리하기<small>@bassflouu__9</small></span></a>
+    <a class="go blog" id="blog" href="https://blog.naver.com/bassflouu" target="_blank" rel="noopener" hidden><b>N</b><span>궁금한 점은 블로그로 수강 문의하기<small>blog.naver.com/bassflouu</small></span></a>
+    <div class="stamp" id="stamp" aria-hidden="true"><span>체결<small>밥 약속 완료</small></span></div>
+  </form>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+footer b{color:var(--ink);font-size:17px}
+footer p{max-width:62ch;margin:0}
+footer .links p{margin-top:6px}footer .links a{color:var(--ink)}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="links"><b>주현이의 주식학당</b><p>원칙은 버핏에게서, 수업은 주현이에게서, 밥은 너에게서.</p><p>수강 신청: <a href="https://www.instagram.com/bassflouu__9/" target="_blank" rel="noopener">인스타그램 @bassflouu__9</a></p><p>수강 문의: <a href="https://blog.naver.com/bassflouu" target="_blank" rel="noopener">네이버 블로그 bassflouu</a></p></div>
+  <p>이 사이트는 개인적인 주식 공부 모임을 소개하는 페이지이며 특정 종목의 매수나 매도를 권유하지 않습니다. 인용한 문장은 워렌 버핏과 벤저민 그레이엄의 널리 알려진 말을 우리말로 옮긴 것으로, 이 모임은 워렌 버핏이나 버크셔 해서웨이와 아무 관계가 없고 그들의 추천이나 보증을 받지 않았습니다. 모든 투자 판단과 책임은 본인에게 있습니다.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const won=man=>{const w=Math.round(man);if(w>=10000){const e=Math.floor(w/10000),r=w%10000;return e+'억'+(r?' '+r.toLocaleString('ko-KR')+'만':'')+' 원'}return w.toLocaleString('ko-KR')+'만 원'};
+
+/* 첫 화면: 스크롤에 따라 그려지는 복리 곡선 */
+const hero=document.querySelector('.hero'),sv=$('stage');
+const YRS=30,vals=[];{let v=0;for(let m=0;m<=YRS*12;m++){if(m)v=v*(1+.08/12)+50;if(m%12===0)vals.push(v)}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let path=null,len=0,dot=null,pts=[];
+const drawStage=()=>{
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const x0=W*.04,x1=W*.96,y0=H*.94,y1=H*.12,mx=vals[YRS];
+  pts=vals.map((v,i)=>[x0+(x1-x0)*i/YRS,y0-(y0-y1)*v/mx]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  let grid='';for(let i=1;i<6;i++){const y=y1+(y0-y1)*i/6;grid+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#1d1d1b"/>`}
+  for(let t=0;t<=YRS;t+=5){const x=x0+(x1-x0)*t/YRS;grid+=`<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="#141413"/><text x="${x}" y="${H-8}" fill="#5c5c56" font-size="12" text-anchor="middle">${t}년</text>`}
+  sv.innerHTML=`<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ccff00" stop-opacity=".18"/><stop offset="1" stop-color="#ccff00" stop-opacity="0"/></linearGradient><clipPath id="clip"><rect id="cr" x="0" y="0" width="0" height="${H}"/></clipPath></defs>${grid}
+  <path d="${d}L${x1} ${y0}L${x0} ${y0}Z" fill="url(#fade)" clip-path="url(#clip)"/>
+  <path id="cv" d="${d}" fill="none" stroke="#ccff00" stroke-width="3" stroke-linejoin="round"/>
+  <circle id="dot" r="7" fill="#ccff00"/><circle id="halo" r="16" fill="#ccff00" opacity=".2"/>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="url(#vg)" opacity="0"/>`;
+  path=$('cv');len=path.getTotalLength();path.style.strokeDasharray=len;dot=$('dot');update();
+};
+const update=()=>{
+  if(!path)return;
+  const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+  const p=reduce||span<=0?1:Math.min(1,Math.max(0,-r.top/span));
+  path.style.strokeDashoffset=len*(1-p);
+  const pt=path.getPointAtLength(len*p);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);$('halo').setAttribute('cx',pt.x);$('halo').setAttribute('cy',pt.y);
+  $('cr').setAttribute('width',pt.x);
+  const t=p*YRS,i=Math.min(YRS-1,Math.floor(t)),v=vals[i]+(vals[i+1]-vals[i])*(t-i);
+  $('qv').textContent=won(v);$('qy').textContent=`▲ ${Math.round(t)}년차  넣은 돈 ${won(50*12*t)}`;
+  $('hint').style.opacity=p>.05?0:1;
+};
+const ro=new ResizeObserver(drawStage);ro.observe(sv);
+const nav=document.querySelector('.nav');const ro2=new ResizeObserver(()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px'));ro2.observe(nav);
+addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+
+/* 예시 시세 */
+const tk=[['KOSPI','2,647.08','+1.25%',1],['KOSDAQ','743.21','+1.69%',1],['원/달러','1,382.50','-0.21%',0],['반도체 대형주','72,500','+1.21%',1],['2차전지 A','68,300','+1.79%',1],['인터넷 B','55,700','-0.36%',0],['자동차 C','93,200','-0.65%',0],['금융지주 D','120,000','+2.14%',1],['수업료','0원','-100%',0],['밥','1끼','+∞',1]];
+const th=tk.map(t=>`<span>${t[0]} <b>${t[1]}</b> <span class="${t[3]?'up':'dn'}">${t[3]?'▲':'▼'} ${t[2]}</span></span>`).join('');
+$('tickrow').innerHTML=th+th;
+$('tp').addEventListener('click',e=>{const on=$('tick').classList.toggle('paused');e.currentTarget.textContent=on?'▶':'❚❚';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.setAttribute('aria-label',on?'시세 흐름 다시 재생':'시세 흐름 멈추기')});
+
+/* 다섯 가지 원칙 */
+const rules=[
+ ['piggy','첫째도 둘째도, 돈을 잃지 않는다','첫 번째 규칙은 돈을 잃지 않는 것, 두 번째 규칙은 첫 번째 규칙을 잊지 않는 것이다.','수익보다 손실이 먼저입니다. 50% 잃으면 원금 회복엔 100% 수익이 필요합니다. 그래서 크게 버는 법보다 크게 잃지 않는 법을 먼저 배웁니다.'],
+ ['lens','이해하는 사업에만 투자한다','위험은 자신이 무엇을 하는지 모르는 데서 온다.','이 회사가 무엇을 팔고, 누가 사고, 왜 10년 뒤에도 팔릴지 세 줄로 설명하지 못하면 사지 않습니다. 이것이 버핏이 말한 능력의 범위입니다.'],
+ ['board','가격과 가치를 구분한다','가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.','호가창의 숫자는 오늘의 기분입니다. 기업이 앞으로 벌어들일 이익을 따져 적정 가치를 매기고, 그보다 충분히 쌀 때만 삽니다.'],
+ ['bullbear','남들과 반대로 움직일 용기','남들이 욕심낼 때 두려워하고, 남들이 두려워할 때 욕심내라.','상승장과 하락장은 번갈아 옵니다. 모두가 환호할 때 현금을 남기고, 모두가 도망칠 때 준비한 목록을 꺼내는 연습을 합니다.'],
+ ['hourglass','시간을 친구로 삼는다','10년 보유할 생각이 없다면 10분도 보유하지 마라.','좋은 기업은 시간이 지날수록 가치가 쌓입니다. 잦은 매매는 수수료와 실수만 늘립니다. 오래 들고 갈 수 있는 기업을 고르는 것이 기술입니다.']];
+$('rules').innerHTML=rules.map((r,i)=>`<article class="rule"><div><div class="k">원칙 ${i+1}</div><h3>${esc(r[1])}</h3><q>${esc(r[2])}</q><cite>워렌 버핏</cite><p>${esc(r[3])}</p></div><div class="pic"><img src="img/${r[0]}.png" alt=""></div></article>`).join('');
+
+/* 복리 계산기 */
+const num=el=>{const n=parseFloat(String(el.value).replace(/[^0-9.]/g,''));return isFinite(n)?n:0};
+const calc=()=>{
+  const p0=num($('c0')),pm=num($('cm')),rate=Math.min(num($('cr')),50)/100,yr=Math.max(1,Math.min(60,Math.round(num($('cy'))||1)));
+  const r=rate/12;let v=p0;const rows=[];
+  for(let m=1;m<=yr*12;m++){v=v*(1+r)+pm;if(m%12===0)rows.push([m/12,v,p0+pm*m])}
+  const last=rows[rows.length-1],gain=last[1]-last[2];
+  $('rb').textContent=won(last[1]);
+  $('rs').textContent=`넣은 돈 ${won(last[2])}, 복리로 붙은 수익 ${won(gain)}. ${yr}년 뒤 자산의 ${last[1]?Math.round(gain/last[1]*100):0}%는 시간이 만든 돈입니다.`;
+  const n=yr<=10?1:yr<=30?5:10,sel=rows.filter(x=>x[0]%n===0||x[0]===yr),mx=last[1]||1;
+  $('bars').innerHTML=sel.map(x=>`<div class="bar"><span>${x[0]}년</span><div class="t"><div class="i" style="width:${(x[1]/mx*100).toFixed(1)}%"></div><div class="p" style="width:${(Math.min(x[2],x[1])/mx*100).toFixed(1)}%"></div></div><span class="v">${won(x[1])}</span></div>`).join('');
+};
+$('cf').addEventListener('input',calc);
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.p.split(',');['c0','cm','cr','cy'].forEach((id,i)=>$(id).value=v[i]);calc()}));
+calc();
+
+/* 시장 사진 */
+const pics=[['krx','한국거래소, 우리가 매일 만나는 시장'],['kospi','지수는 시장 전체의 체온계'],['news','신문은 사실과 의견을 나눠 읽기'],['world','글로벌 시장은 밤에도 움직인다'],['candles','캔들 하나에 하루의 싸움이 담긴다'],['candle-arrow','추세는 하루가 아니라 몇 달에 걸쳐 만들어진다'],['coins','적은 돈도 꾸준히 쌓으면 탑이 된다'],['win','기다림 끝에 오는 상승']];
+const strip=$('strip');
+strip.innerHTML=pics.map(p=>`<figure><img src="img/${p[0]}.png" alt="${esc(p[1])}"><figcaption>${esc(p[1])}</figcaption></figure>`).join('');
+const go=d=>strip.scrollBy({left:d*(strip.firstElementChild.offsetWidth+16),behavior:reduce?'auto':'smooth'});
+$('sp').addEventListener('click',()=>go(-1));$('sn').addEventListener('click',()=>go(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* 5주 과정 */
+const weeks=[
+ ['1주차','계좌 개설과 주문의 기초','증권 계좌를 만들고, 호가창과 주문 방식을 익힙니다.',['시장가와 지정가','수수료와 세금','소액으로 연습하기'],'phone'],
+ ['2주차','차트는 참고서, 정답지는 아니다','캔들과 거래량을 읽되 차트만으로 사고팔지 않는 법을 배웁니다.',['캔들 읽기','이동평균선의 한계','차트가 속이는 순간'],'pen'],
+ ['3주차','기업을 읽는 법','재무제표와 사업보고서에서 진짜 실력을 찾아냅니다.',['매출과 현금흐름','PER·PBR·ROE','경쟁사가 못 따라오는 해자'],'laptop'],
+ ['4주차','시장과 세계를 함께 보기','금리, 환율, 글로벌 이슈가 내 종목에 어떻게 닿는지 연결합니다.',['금리와 주가','환율과 수출 기업','뉴스 소음 거르기'],'money'],
+ ['5주차','나만의 투자 원칙 쓰기','배운 것으로 나만의 매수 체크리스트와 장기 계획을 완성합니다.',['살 이유와 팔 이유 적기','분할 매수와 현금 비중','10년 포트폴리오 초안'],'chalk']];
+$('weeks').innerHTML=weeks.map(w=>`<li class="wk"><span class="n">${w[0]}</span><div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p><ul>${w[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><img src="img/${w[4]}.png" alt=""></li>`).join('');
+
+/* 수강 주문 */
+$('of').addEventListener('submit',e=>{
+  e.preventDefault();
+  const st=$('stamp');st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
+  $('done').textContent=`체결되었습니다. 결제 수단 "${$('menu').value}", 주기 "${$('freq').value}". 아래 인스타그램 DM으로 첫 밥 약속 날짜를 정해주세요.`;
+  for(const id of ['ig','blog']){const a=$(id);a.hidden=false;a.style.animation='none';void a.offsetWidth;a.style.animation=''}
+  setTimeout(()=>$('ig').focus({preventScroll:true}),400);
+});
+}
+</script>
+</body>
+</html>
